@@ -5,4 +5,12 @@ Tutorial 1 静态配置服务能力
 
 这里以 https://github.com/knightliao/pfrock-demos/tree/master/demos/static-demo 为demo
 
-### 静态
+### 静态文件
+
+
+### 静态目录
+
+### 嵌套配置
+
+
+

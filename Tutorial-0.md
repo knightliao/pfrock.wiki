@@ -12,4 +12,4 @@ Tutorial 0 目录结构
     - __init__.py
     - pfrockfile.json      URL route配置文件   
 
-需要特别注意的是, 由于是python项目, 因此, __init__.py 在文件目录下均是需要此文件的.
+需要特别注意的是, 由于是python项目, 因此, 文件目录下均是需要 __init__.py 文件的.
