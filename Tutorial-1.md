@@ -33,6 +33,8 @@ Tutorial 1 静态配置服务能力
 
 注意: 由于 b.json 是以 .json 文件格式结尾, 因此返回的是 Content-Type: application/json
 
+记得将 handler 指定为 pfrock_static_plugin
+
 #### 实践:
 
     ➜  demo git:(master) curl -v 'http://localhost:8888/api2/json'
