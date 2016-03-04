@@ -160,7 +160,85 @@ Tutorial 1 静态配置服务能力
 该配置文件意味着
 
     127.0.0.1:8888/api1/json --> mocks/static/a.json 文件  , 这里没有指定返回类型, 继承了父节点的 {u'Content-Type': 'application/json', u'Cache-Control': u'no-cache'}} 
-    127.0.0.1:8888/api1/json2 --> mocks/static/a.json 文件 , 并且明确指定要求返回类型是 json
-    127.0.0.1:8888/api1/html --> mocks/static/a.html 文件 , 并且明确指定要求返回类型是 text/html
+    127.0.0.1:8888/api1/json2 --> mocks/static/a.json 文件 , 并且明确指定要求返回类型是 json {u'Content-Type': 'application/json', u'Cache-Control': u'no-cache'}} 
+    127.0.0.1:8888/api1/html --> mocks/static/a.html 文件 , 并且明确指定要求返回类型是 text/html  {u'Content-Type': 'application/html', u'Cache-Control': u'no-cache'}} 
+    127.0.0.1:8888/api1/(.*) --> mocks/static 目录. 注意, 这里的URL是匹配除了上面三个URL之外的URL
     
-例如, 127.0.0.1:8888/api3/b.json 请求的是 mocks/static/b.json
+#### 实践:
+
+127.0.0.1:8888/api1/json
+
+    ➜  demo git:(master) curl -v '127.0.0.1:8888/api1/json'
+    *   Trying 127.0.0.1...
+    * Connected to 127.0.0.1 (127.0.0.1) port 8888 (#0)
+    > GET /api1/json HTTP/1.1
+    > Host: 127.0.0.1:8888
+    > User-Agent: curl/7.43.0
+    > Accept: */*
+    >
+    < HTTP/1.1 200 OK
+    < Content-Length: 22
+    < Accept-Ranges: bytes
+    < Server: TornadoServer/4.3
+    < Last-Modified: Wed, 24 Feb 2016 06:20:04 GMT
+    < Etag: "86c7c86b7aa49fde558ba26bf1182798"
+    < Cache-Control: no-cache
+    < Date: Fri, 04 Mar 2016 08:27:59 GMT
+    < Content-Type: application/json
+    <
+    {
+      "a": "bddd33e34"
+    * Connection #0 to host 127.0.0.1 left intact
+    }%
+    
+127.0.0.1:8888/api1/json2
+
+    ➜  tmp  curl -v '127.0.0.1:8888/api1/json2'
+    *   Trying 127.0.0.1...
+    * Connected to 127.0.0.1 (127.0.0.1) port 8888 (#0)
+    > GET /api1/json2 HTTP/1.1
+    > Host: 127.0.0.1:8888
+    > User-Agent: curl/7.43.0
+    > Accept: */*
+    >
+    < HTTP/1.1 200 OK
+    < Content-Length: 22
+    < Accept-Ranges: bytes
+    < Server: TornadoServer/4.3
+    < Last-Modified: Wed, 24 Feb 2016 06:20:04 GMT
+    < Etag: "86c7c86b7aa49fde558ba26bf1182798"
+    < Cache-Control: no-cache
+    < Date: Fri, 04 Mar 2016 08:31:42 GMT
+    < Content-Type: application/json
+    <
+    {
+      "a": "bddd33e34"
+    * Connection #0 to host 127.0.0.1 left intact
+    }%
+
+127.0.0.1:8888/api1/html
+
+    ➜  tmp  curl -v '127.0.0.1:8888/api1/html'
+    *   Trying 127.0.0.1...
+    * Connected to 127.0.0.1 (127.0.0.1) port 8888 (#0)
+    > GET /api1/html HTTP/1.1
+    > Host: 127.0.0.1:8888
+    > User-Agent: curl/7.43.0
+    > Accept: */*
+    >
+    < HTTP/1.1 200 OK
+    < Content-Length: 42
+    < Accept-Ranges: bytes
+    < Server: TornadoServer/4.3
+    < Last-Modified: Fri, 04 Mar 2016 03:23:10 GMT
+    < Etag: "6c9508baae07a15f6477b260140e360d"
+    < Cache-Control: no-cache
+    < Date: Fri, 04 Mar 2016 08:32:25 GMT
+    < Content-Type: text/html; charset=UTF-8
+    <
+    <html>
+    <body>
+    hello world!
+    </body>
+    * Connection #0 to host 127.0.0.1 left intact
+    </html>%
