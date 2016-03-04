@@ -1,29 +1,28 @@
 Tutorial 3 代理服务能力
 =======
 
-通常情况下, 我们
+在前面的例子里, 我们已经实现了对指定的URL的 静态/动态 mock服务能力.
+
+但是除
 
 ### hello world
 
 #### 配置文件
 
     {
-        "servers": [
+      "servers": [
+        {
+          "port": 8888,
+          "routes": [
             {
-                "port": 8888,
-                "routes": [
-                    {
-                        "path": "/api",
-                        "methods": [
-                            "GET"
-                        ],
-                        "handler": "pfrock_http_plugin",
-                        "options": {
-                            "handler": "mocks.handler.hello_world.HelloWorldHandler"
-                        }
-                    }
-                ]
+              "path": ".*",
+              "methods": "any",
+              "handler": "pfrock_proxy_plugin",
+              "options": {
+                "url": "http://www.sov5.com"
+              }
             }
-        ]
+          ]
+        }
+      ]
     }
-    
