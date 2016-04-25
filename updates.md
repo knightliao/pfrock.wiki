@@ -1,7 +1,7 @@
 升级记录
 =======
 
-## 稳定版本 0.2.6
+## 稳定版本 0.2.7
 
 - 静态服务能力: 
     - 支持参数规则引擎能力([Tutorial-5: 具有参数规则引擎计算规则服务能力](https://github.com/knightliao/pfrock/wiki/Tutorial-5))
